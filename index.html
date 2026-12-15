@@ -23,7 +23,7 @@
   ■ スプレッドシートで「要確認」だったため外したもの
      （「▼要確認」で検索すると場所がわかります）
      ① お部屋の間取り図　② 年間行事　③ 治療食などの食事の対応
-     ④ 介護度が上がったとき・看取りの対応　⑤ パンフレット・重要事項説明書のPDF
+     ④ 介護度が上がったとき・看取りの対応　⑤ 重要事項説明書のPDF（パンフレットは「準備中」と表示）
      ⑥ Instagram（アカウントなし）　⑦ メールアドレス
   ■ あとで差し替える場所は「▼差し替え」で検索してください。
      ① 問い合わせページのアドレス　② 求人情報のアドレス
@@ -1378,6 +1378,8 @@ table.fee tbody tr.total th, table.fee tbody tr.total td{
   transition: background-color .18s ease, border-color .18s ease, transform .12s ease;
 }
 .section--white .pamph{ background:var(--bg); }
+.pamph--soon, .pamph--soon:hover{ cursor:default; background:var(--white); border-style:dashed; transform:none; }
+.svc-sec .pamph--soon, .svc-sec .pamph--soon:hover{ background:var(--bg); }
 .pamph:hover{ background:var(--c3-bg); border-color:#C9A31A; }
 .pamph:active{ transform:translateY(1px); }
 .pamph:focus-visible{ outline:3px solid var(--accent-dark); outline-offset:3px; }
@@ -2271,7 +2273,23 @@ body > div.callbar{
       <p class="svc-cta__note">ご本人の状態がわからない段階でも、ご家族だけでもご相談いただけます。</p>
     </div>
 
-    <!-- ▼要確認：パンフレットのPDFがあれば、与野中央のページと同じ形で「施設パンフレットを見る」を足してください -->
+    <!-- ===== パンフレット（準備中） =====
+         PDFができたら、与野中央のページと同じ形（<a class="pamph" id="btn-pdf-pamphlet" href="〇〇.pdf">）に
+         差し替えてください。今は押せない表示にしています。 -->
+    <div class="pamph pamph--soon" aria-disabled="true">
+      <span class="pamph__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <path d="M14 2v6h6"/><path d="M9 14h6"/><path d="M9 17h4"/>
+        </svg>
+      </span>
+      <span class="pamph__text">
+        <span class="pamph__eyebrow">ご検討の材料に</span>
+        <strong class="pamph__name">施設パンフレット（準備中）</strong>
+        <span class="pamph__meta">ただいま準備中です。できあがりましたら、こちらからご覧いただけます。</span>
+      </span>
+    </div>
   </div>
 </section>
 
